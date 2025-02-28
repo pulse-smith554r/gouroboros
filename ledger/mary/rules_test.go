@@ -156,8 +156,6 @@ func TestUtxoValidateOutsideValidityIntervalUtxo(t *testing.T) {
 	)
 }
 
-// TODO
-
 func TestUtxoValidateInputSetEmptyUtxo(t *testing.T) {
 	testTx := &mary.MaryTransaction{
 		Body: mary.MaryTransactionBody{
