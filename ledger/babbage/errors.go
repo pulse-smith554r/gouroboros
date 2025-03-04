@@ -16,22 +16,7 @@ package babbage
 
 import (
 	"fmt"
-	"strings"
-
-	"github.com/blinklabs-io/gouroboros/ledger/common"
 )
-
-type NonDisjointRefInputsError struct {
-	Inputs []common.TransactionInput
-}
-
-func (e NonDisjointRefInputsError) Error() string {
-	tmpInputs := make([]string, 0, len(e.Inputs))
-	for idx, tmpInput := range e.Inputs {
-		tmpInputs[idx] = tmpInput.String()
-	}
-	return "non-disjoint reference inputs: " + strings.Join(tmpInputs, ", ")
-}
 
 type TooManyCollateralInputsError struct {
 	Provided uint

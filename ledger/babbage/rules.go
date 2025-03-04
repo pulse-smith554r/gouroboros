@@ -26,7 +26,6 @@ import (
 )
 
 var UtxoValidationRules = []common.UtxoValidationRuleFunc{
-	UtxoValidateDisjointRefInputs,
 	UtxoValidateOutsideValidityIntervalUtxo,
 	UtxoValidateInputSetEmptyUtxo,
 	UtxoValidateFeeTooSmallUtxo,
@@ -44,24 +43,6 @@ var UtxoValidationRules = []common.UtxoValidationRuleFunc{
 	UtxoValidateMaxTxSizeUtxo,
 	UtxoValidateExUnitsTooBigUtxo,
 	UtxoValidateTooManyCollateralInputs,
-}
-
-func UtxoValidateDisjointRefInputs(tx common.Transaction, slot uint64, ls common.LedgerState, pp common.ProtocolParameters) error {
-	commonInputs := []common.TransactionInput{}
-	for _, refInput := range tx.ReferenceInputs() {
-		for _, input := range tx.Inputs() {
-			if refInput.String() != input.String() {
-				continue
-			}
-			commonInputs = append(commonInputs, input)
-		}
-	}
-	if len(commonInputs) == 0 {
-		return nil
-	}
-	return NonDisjointRefInputsError{
-		Inputs: commonInputs,
-	}
 }
 
 func UtxoValidateOutsideValidityIntervalUtxo(tx common.Transaction, slot uint64, ls common.LedgerState, pp common.ProtocolParameters) error {
